@@ -46,3 +46,7 @@ Set-Location BAML
 Use CPython 3.13.5 x64 on Windows. Run the first PowerShell block from the repository root to prepare the virtual environment and local PC conversion dependencies. Run the second block to test and package the application. The resulting ZIP excludes user data. See [README_EN.md](README_EN.md) for compatibility, setup and recovery.
 
 BAML is an independent project and is not affiliated with the game publisher.
+
+## License
+
+本项目采用 [GNU General Public License v3.0](LICENSE) 许可证开源。
