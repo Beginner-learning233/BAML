@@ -61,3 +61,7 @@ Keep `Config`, `mods`, `AutoAssets`, `MikaBackup` and `AutoBackup` together unde
 `SHA256SUMS.txt` lists the SHA-256 digest for each packaged file except the list itself. To check an extracted file, open PowerShell in the application folder and run `Get-FileHash .\BAML.exe -Algorithm SHA256`. Compare the output with the line for `BAML.exe`.
 
 For the Chinese quick guide, open `00-使用说明.txt`.
+
+## License
+
+This project is licensed under the [GNU General Public License v3.0](LICENSE).
