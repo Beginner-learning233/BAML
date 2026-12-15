@@ -1,0 +1,31 @@
+{
+  "assets-_mx-spinecharacters-ch0069_spr-_mxdependency-textassets-2025-07-02_assets_all_2714686666.bundle": {
+    "sha256": "531a750ecbfa3c822cc7680faecce730608c38547488418020ac6d34ceb6a5f8",
+    "objects": [
+      "CH0069_spr.atlas",
+      "CH0069_spr.skel"
+    ]
+  },
+  "assets-_mx-spinecharacters-ch0069_spr-_mxdependency-textures-2025-07-02_assets_all_2898597233.bundle": {
+    "sha256": "da18c61fd4ddabef6f357b51f7cefdd5bfc45316fd2e13c18b45a38088b452dd",
+    "objects": [
+      "CH0069_spr"
+    ]
+  },
+  "assets-_mx-spinelobbies-ch0069_home-_mxdependency-textassets-2025-07-02_assets_all_2623537973.bundle": {
+    "sha256": "4efac6ef2fbf781ae304ae5628641bfa92dfdd8c3a85981647671423f7eeddfc",
+    "objects": [
+      "CH0069_home.atlas",
+      "CH0069_home.skel"
+    ]
+  },
+  "assets-_mx-spinelobbies-ch0069_home-_mxdependency-textures-2025-07-02_assets_all_354550307.bundle": {
+    "sha256": "45908df5bcc4ba0b6daebdcbcea6daba047c1b6edb7a219e799be6ea06a0a16c",
+    "objects": [
+      "CH0069_home",
+      "CH0069_home2",
+      "CH0069_home3",
+      "CH0069_home4"
+    ]
+  }
+}

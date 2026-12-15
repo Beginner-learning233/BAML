@@ -1,0 +1,54 @@
+QWidget { background: #f1f6fc; color: #163552; font: 10.5pt "Microsoft YaHei UI"; }
+QLabel { background: transparent; }
+#brand { color: #086bc6; font: bold 12pt "Segoe UI"; }
+#title { font: bold 21pt "Microsoft YaHei UI"; }
+#intro, #path { color: #516c85; }
+#card { background: white; border: 1px solid #d6e3f1; border-radius: 16px; }
+QLineEdit, QComboBox, QPushButton { background: #f8fbff; border: 1px solid #c6d9ec; border-radius: 7px; padding: 8px 11px; min-height: 21px; selection-background-color: #0874cf; selection-color: white; }
+QLineEdit:focus, QComboBox:focus { border-color: #0874cf; }
+QPushButton { background: white; min-width: 68px; }
+QPushButton:hover { background: #e2f1ff; }
+QPushButton:disabled { color: #899db1; }
+#save:enabled { background: #096ccb; color: white; border-color: #096ccb; min-width: 100px; }
+#save:hover { background: #005aab; }
+QTableWidget, QPlainTextEdit { background: white; border: 1px solid #d6e3f1; border-radius: 8px; selection-background-color: #d9ebff; selection-color: #103757; }
+QTableWidget::item { padding: 3px; }
+QHeaderView::section { background: #e6f0fa; border: none; padding: 7px 3px; color: #345471; }
+QPlainTextEdit { padding: 5px; }
+QPushButton#delete:enabled { color: #ab352c; }
+QProgressBar { border: none; background: #dce9f6; }
+QProgressBar::chunk { background: #0874cf; }
+
+QPushButton#inspect { color: #085ba9; background: #e1efff; border-color: #a5c9ee; }
+QPushButton#inspect:hover { background: #cce5ff; }
+QTableView, QListWidget { alternate-background-color: #f4f8fe; background: white; border: 1px solid #c6d9ec; selection-background-color: #d9ebff; selection-color: #103757; }
+QListWidget::item { padding: 7px; }
+
+#launchBar { background: white; border-top: 1px solid #d0e2f1; }
+#sessionPhase { font: bold 12pt "Microsoft YaHei UI"; }
+#launchBar QPushButton { min-width: 78px; padding: 7px 10px; }
+#launchBar #modStart:enabled { background: #066bc8; color: white; border-color: #066bc8; min-width: 105px; }
+#launchBar #modStart:hover { background: #00589f; }
+#launchBar #stop:enabled { color: #ac3324; }
+#launchBar #clean:enabled { color: #075fae; background: #eaf5ff; }
+
+#capabilityNotice { color: #385978; background: #e4f1ff; padding: 9px; border-radius: 7px; }
+#diagnostics::item { padding: 6px; }
+
+#version { color: #496581; background: #e0ebf8; border-radius: 9px; padding: 3px 9px; }
+#title { color: #102e50; font: bold 19pt "Microsoft YaHei UI"; }
+#clientBadge, #sessionPhase { background: #e6eef8; color: #3e5878; padding: 3px 10px; border-radius: 9px; }
+#clientBadge[state="valid"], #sessionPhase[state="running"] { color: #006749; background: #d4f5e8; }
+#clientBadge[state="invalid"], #sessionPhase[state="failed"] { color: #9d2d20; background: #ffe4de; }
+#sessionPhase[state="starting"], #sessionPhase[state="stopping"] { color: #7a4700; background: #fff0cd; }
+#alert { padding: 5px 9px; color: #804411; background: #fff1d9; border-radius: 6px; }
+#libraryDetails { color: #385473; background: #fafeff; border-radius: 8px; padding: 6px; }
+#capabilityNotice { color: #234865; background: #e3f0ff; border: 1px solid #cddff5; padding: 9px 12px; }
+QPushButton:focus { border-color: #237fd3; }
+QPushButton:disabled { background: #f1f5f9; color: #697e92; border-color: #dee7f0; }
+QPushButton:pressed { background: #d3e9ff; }
+QToolTip { background: #153552; color: white; padding: 6px; border: none; }
+QHeaderView::section { background: #e2edf9; padding: 6px 3px; color: #264766; }
+QTableWidget::item:selected { color: #0e3b64; background: #d6ebff; }
+QTableWidget::item:hover { background: #ebf5ff; }
+#emptyLibrary { color: #436483; font: bold 11pt "Microsoft YaHei UI"; }
