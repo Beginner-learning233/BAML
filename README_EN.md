@@ -62,6 +62,15 @@ Keep `Config`, `mods`, `AutoAssets`, `MikaBackup` and `AutoBackup` together unde
 
 For the Chinese quick guide, open `00-使用说明.txt`.
 
+## Disclaimer
+
+- BAML is an independent, unofficial fan project. It is not affiliated with, endorsed by, sponsored by, or authorized by the developers, publishers, or other rights holders of Blue Archive.
+- Blue Archive and all related names, characters, images, audio, and other game content are the property of their respective rights holders. This repository does not contain the game, game resources, or copyrighted mod files.
+- Use BAML in compliance with the game's terms of service and applicable laws. Modifying the client may violate the terms of service and may lead to account warnings, bans, or other penalties; you assume all risks of using it.
+- Third-party mods are provided by their respective authors. BAML is not responsible for their content, legality, safety, compatibility, or availability. Only use mods that you are entitled to use and follow their licenses.
+- BAML is provided "as is", without warranty of any kind, express or implied. To the maximum extent permitted by law, the authors are not liable for any account penalties, data loss, corrupted game files, save issues, or other direct or indirect damages arising from the use of or inability to use BAML.
+- Back up your game installation, saves, and BAML-Data before use, and read the instructions.
+
 ## License
 
 This project is licensed under the [GNU General Public License v3.0](LICENSE).
