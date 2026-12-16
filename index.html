@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAML · Blue Archive Mod Launcher</title>
+<meta name="description" content="BAML 是面向 Windows 的 Blue Archive Mod 启动器，用于管理本地 Mod、保存多套预设、检查资源冲突并启动日服客户端。">
+<style>
+:root{
+  --bg:#071120;
+  --bg-2:#0b1a2e;
+  --card:#0d2036;
+  --card-hover:#112944;
+  --text:#e9f2ff;
+  --muted:#a6b8cc;
+  --line:rgba(160,196,235,.18);
+  --accent:#5cc8ff;
+  --accent-2:#8b9dff;
+  --warn:#ffd27a;
+  --warn-bg:rgba(255,190,80,.08);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Segoe UI","Microsoft YaHei","Hiragino Sans",system-ui,sans-serif;
+  background:
+    radial-gradient(900px 500px at 15% -10%, rgba(76,170,255,.20), transparent 60%),
+    radial-gradient(800px 500px at 95% 10%, rgba(140,110,255,.16), transparent 55%),
+    var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1080px,calc(100% - 40px));margin:0 auto}
+.topbar{
+  position:sticky;top:0;z-index:10;
+  background:rgba(7,17,32,.78);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em}
+.brand-mark{
+  display:grid;place-items:center;width:32px;height:32px;border-radius:9px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#04111f;font-weight:900;
+}
+.nav{display:flex;align-items:center;gap:22px;font-size:14px}
+.nav a{color:var(--muted);transition:.15s}
+.nav a:hover{color:var(--text)}
+.lang-btn{
+  border:1px solid var(--line);background:transparent;color:var(--text);
+  padding:7px 12px;border-radius:9px;font:inherit;font-size:13px;cursor:pointer;transition:.15s;
+}
+.lang-btn:hover{border-color:var(--accent);color:var(--accent)}
+.hero{padding:88px 0 64px;text-align:center}
+.eyebrow{
+  display:inline-block;padding:6px 12px;border:1px solid var(--line);
+  border-radius:999px;color:var(--muted);font-size:13px;background:rgba(255,255,255,.02);
+}
+.hero h1{
+  font-size:clamp(56px,11vw,104px);line-height:.95;letter-spacing:-.04em;margin:22px 0 4px;
+  background:linear-gradient(135deg,#fff 20%,#8fd4ff 60%,#b7a8ff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.tagline{
+  font-size:clamp(16px,2.4vw,22px);color:var(--accent);letter-spacing:.18em;
+  text-transform:uppercase;font-weight:700;margin:0 0 18px;
+}
+.lead{max-width:640px;margin:0 auto;color:var(--muted);font-size:17px;line-height:1.75}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:12px 20px;border-radius:11px;font-weight:700;font-size:15px;
+  border:1px solid var(--line);transition:.15s;
+}
+.btn.primary{
+  background:linear-gradient(135deg,#63d2ff,#7d9cff);color:#04101f;border-color:transparent;
+}
+.btn.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.hero-note{max-width:740px;margin:24px auto 0;color:var(--muted);font-size:14px;line-height:1.7}
+.warning{
+  max-width:820px;margin:26px auto 0;text-align:left;
+  border:1px solid rgba(255,193,94,.3);background:var(--warn-bg);
+  border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.7;color:#f3d9a8;
+}
+.warning strong{display:block;color:var(--warn);margin-bottom:4px}
+.section{padding:64px 0;border-top:1px solid var(--line)}
+.section.alt{background:rgba(255,255,255,.015)}
+.section-head{max-width:720px;margin-bottom:32px}
+.kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.section-head h2,.disclaimer h2{
+  font-size:clamp(26px,4vw,36px);line-height:1.25;margin:8px 0 0;letter-spacing:-.02em;
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{
+  background:linear-gradient(180deg,var(--card),rgba(13,32,54,.65));
+  border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:.18s;
+}
+.card:hover{transform:translateY(-2px);border-color:rgba(92,200,255,.45);background:var(--card-hover)}
+.card .mark{
+  width:30px;height:30px;border-radius:8px;background:rgba(92,200,255,.12);
+  color:var(--accent);display:grid;place-items:center;font-weight:800;margin-bottom:14px;font-size:13px;
+}
+.card h3{margin:0 0 8px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{
+  display:flex;gap:16px;padding:18px 20px;border:1px solid var(--line);
+  border-radius:14px;background:rgba(13,32,54,.5);
+}
+.step-num{
+  flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(92,200,255,.14);color:var(--accent);font-weight:800;font-size:14px;
+}
+.steps h3{margin:0 0 5px;font-size:16px}
+.steps p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+.download-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:start}
+.download-copy p{color:var(--muted);line-height:1.75}
+.file-card{border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:var(--card)}
+.file-row{
+  display:flex;justify-content:space-between;gap:14px;padding:10px 0;
+  border-bottom:1px dashed var(--line);font-size:14px;color:var(--muted);
+}
+.file-row:last-of-type{border-bottom:0}
+.file-row code,.file-row a{
+  color:var(--text);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  font-size:12.5px;word-break:break-all;
+}
+.file-row a{text-decoration:underline;text-decoration-color:rgba(92,200,255,.4);text-underline-offset:3px}
+.file-row a:hover{color:var(--accent)}
+.tiny{margin:14px 0 0;color:var(--muted);font-size:13px;line-height:1.65}
+.link-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.link-card{
+  display:flex;flex-direction:column;gap:6px;padding:18px 20px;
+  border:1px solid var(--line);border-radius:14px;background:var(--card);transition:.15s;
+}
+.link-card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.link-card strong{font-size:15px}
+.link-card span{font-size:13px;color:var(--muted);word-break:break-all}
+.disclaimer p{color:var(--muted);font-size:14px;line-height:1.85;max-width:920px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+.footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--accent)}
+@media (max-width:720px){
+  .nav a{display:none}
+  .hero{padding-top:64px}
+  .download-grid{grid-template-columns:1fr}
+  .topbar-inner{height:56px}
+}
+@media (max-width:480px){
+  .hero h1{font-size:52px}
+  .nav{gap:10px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top" aria-label="BAML"><span class="brand-mark">B</span><span>BAML</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#features" data-zh="功能" data-en="Features">功能</a>
+      <a href="#usage" data-zh="使用" data-en="Usage">使用</a>
+      <a href="#download" data-zh="下载" data-en="Download">下载</a>
+      <a href="#docs" data-zh="文档" data-en="Docs">文档</a>
+      <button id="langBtn" class="lang-btn" type="button" aria-label="Switch language">English</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">v1.5.0 · Windows x64 · 简体中文 / English</div>
+      <h1>BAML</h1>
+      <p class="tagline">Blue Archive Mod Launcher</p>
+      <p class="lead" data-zh="用于管理本地 Mod、保存多套预设、检查资源冲突并启动日服客户端。" data-en="Manage local mods, save presets, check resource conflicts, and launch the Japanese PC client.">用于管理本地 Mod、保存多套预设、检查资源冲突并启动日服客户端。</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/Beginner-learning233/BAML/releases/download/v1.5.0/BAML-1.5.0-win-x64-Clean.zip" data-zh="下载 v1.5.0" data-en="Download v1.5.0">下载 v1.5.0</a>
+        <a class="btn ghost" href="https://github.com/Beginner-learning233/BAML" data-zh="查看源码" data-en="View source">查看源码</a>
+      </div>
+      <p class="hero-note" data-zh="当前自动部署支持日服 1.75.0，已验证 Mika（CH0069）与 Kisaki（CH0139）的立绘和 Memorial Lobby 资源。" data-en="Automatic deployment currently supports the Japanese PC client 1.75.0, with verified portrait and Memorial Lobby bundles for Mika (CH0069) and Kisaki (CH0139).">当前自动部署支持日服 1.75.0，已验证 Mika（CH0069）与 Kisaki（CH0139）的立绘和 Memorial Lobby 资源。</p>
+      <div class="warning" role="note">
+        <strong data-zh="使用前请注意" data-en="Before you start">使用前请注意</strong>
+        <span data-zh="按预设启动会临时修改共享游戏目录，其他启动入口也可能看到修改。仅在允许修改资源的环境中使用；联机使用可能影响账号。会话期间请勿更新游戏或同时运行其他启动器，退出游戏后等待 BAML 确认还原完成。" data-en="Preset launch temporarily changes the shared game installation, and other launchers may see those changes. Use it only where modifications are permitted; online use may put your account at risk. Do not update the game or run other launchers during a session, and wait for BAML to confirm restoration after exiting the game.">按预设启动会临时修改共享游戏目录，其他启动入口也可能看到修改。仅在允许修改资源的环境中使用；联机使用可能影响账号。会话期间请勿更新游戏或同时运行其他启动器，退出游戏后等待 BAML 确认还原完成。</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker" data-zh="核心功能" data-en="Capabilities">核心功能</span>
+        <h2 data-zh="一个启动器，管理你的 Mod 预设" data-en="One launcher for your mod setup">一个启动器，管理你的 Mod 预设</h2>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="mark">01</div>
+          <h3 data-zh="本地 Mod 仓库" data-en="Local mod library">本地 Mod 仓库</h3>
+          <p data-zh="导入文件夹或 ZIP，统一管理本地 Mod。新导入的 Mod 默认禁用，确认后再启用。" data-en="Import folders or ZIPs and manage local mods in one place. New imports start disabled.">导入文件夹或 ZIP，统一管理本地 Mod。新导入的 Mod 默认禁用，确认后再启用。</p>
+        </article>
+        <article class="card">
+          <div class="mark">02</div>
+          <h3 data-zh="多套预设" data-en="Multiple presets">多套预设</h3>
+          <p data-zh="把角色选择保存为预设，随时切换并核对启用名单，避免误启不需要的资源。" data-en="Save character selections as presets, switch between them, and verify the enabled list before launch.">把角色选择保存为预设，随时切换并核对启用名单，避免误启不需要的资源。</p>
+        </article>
+        <article class="card">
+          <div class="mark">03</div>
+          <h3 data-zh="资源冲突检查" data-en="Conflict checks">资源冲突检查</h3>
+          <p data-zh="通过 Verify all 检查缺失文件、资源冲突和依赖警告，启动前先处理问题。" data-en="Use Verify all to check for missing files, conflicts, and dependency warnings before launch.">通过 Verify all 检查缺失文件、资源冲突和依赖警告，启动前先处理问题。</p>
+        </article>
+        <article class="card">
+          <div class="mark">04</div>
+          <h3 data-zh="预设启动与还原" data-en="Preset launch and restore">预设启动与还原</h3>
+          <p data-zh="为日服 1.75.0 临时部署已验证的 Mika / Kisaki 资源，退出游戏后自动还原原版文件。" data-en="Temporarily deploys verified Mika and Kisaki bundles for the Japanese PC client 1.75.0 and restores stock assets after the game exits.">为日服 1.75.0 临时部署已验证的 Mika / Kisaki 资源，退出游戏后自动还原原版文件。</p>
+        </article>
+        <article class="card">
+          <div class="mark">05</div>
+          <h3 data-zh="会话恢复" data-en="Session recovery">会话恢复</h3>
+          <p data-zh="异常退出后可恢复未完成的会话，找回并还原受管理的文件，再继续正常使用。" data-en="Recover an interrupted session, restore the managed files, and get back to normal use.">异常退出后可恢复未完成的会话，找回并还原受管理的文件，再继续正常使用。</p>
+        </article>
+        <article class="card">
+          <div class="mark">06</div>
+          <h3 data-zh="PC 转换导出" data-en="PC conversion export">PC 转换导出</h3>
+          <p data-zh="PC 适配只会导出到 PCExports，不会自动写入部署缓存，方便单独检查和分发。" data-en="Convert for PC writes a separate export to PCExports and does not populate the automatic deployment cache.">PC 适配只会导出到 PCExports，不会自动写入部署缓存，方便单独检查和分发。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="usage" class="section alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker" data-zh="快速上手" data-en="Quick start">快速上手</span>
+        <h2 data-zh="按预设启动，几步完成" data-en="Launch with a preset in a few steps">按预设启动，几步完成</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="step-num">1</span>
+          <div>
+            <h3 data-zh="配置路径" data-en="Set the paths">配置路径</h3>
+            <p data-zh="在客户端设置中分别选择游戏安装目录和对应的官方启动器，保存设置。" data-en="Select the game installation folder and the matching official launcher in client settings, then save.">在客户端设置中分别选择游戏安装目录和对应的官方启动器，保存设置。</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <div>
+            <h3 data-zh="选择预设" data-en="Choose a preset">选择预设</h3>
+            <p data-zh="在 Mod 仓库中选择预设，勾选要启用的角色，核对启用数量。" data-en="Open the mod library, choose a preset, tick the characters to enable, and check the enabled count.">在 Mod 仓库中选择预设，勾选要启用的角色，核对启用数量。</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <div>
+            <h3 data-zh="启动预设" data-en="Launch with preset">启动预设</h3>
+            <p data-zh="完全退出游戏和官方启动器，包括托盘。点击“按预设启动 Mod”，在确认框里核对角色名单。" data-en="Fully exit the game and official launcher, including the tray icon. Click Launch with preset and check the character list in the confirmation dialog.">完全退出游戏和官方启动器，包括托盘。点击“按预设启动 Mod”，在确认框里核对角色名单。</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">4</span>
+          <div>
+            <h3 data-zh="开始游戏" data-en="Start the game">开始游戏</h3>
+            <p data-zh="在官方启动器内开始游戏，保持 BAML 运行。游戏结束后 BAML 会尝试恢复原版资源，等它确认还原完成。" data-en="Start the game from the official launcher and keep BAML open. When the game exits, BAML restores the stock assets; wait for it to confirm restoration.">在官方启动器内开始游戏，保持 BAML 运行。游戏结束后 BAML 会尝试恢复原版资源，等它确认还原完成。</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">5</span>
+          <div>
+            <h3 data-zh="异常恢复" data-en="Recover a session">异常恢复</h3>
+            <p data-zh="异常退出后，关闭游戏和启动器，用原来的数据目录打开 BAML，选择“恢复未完成的会话”。" data-en="After a crash or forced exit, close the game and launcher, reopen BAML with the same data folder, and choose Recover session.">异常退出后，关闭游戏和启动器，用原来的数据目录打开 BAML，选择“恢复未完成的会话”。</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="download" class="section">
+    <div class="wrap download-grid">
+      <div class="download-copy">
+        <span class="kicker" data-zh="获取 BAML" data-en="Get BAML">获取 BAML</span>
+        <h2 data-zh="下载 v1.5.0" data-en="Download v1.5.0">下载 v1.5.0</h2>
+        <p data-zh="解压到本地可写目录即可运行，无需安装 Python 或 Unity Editor。请完整解压压缩包，并保持 _internal、BAML-PC 与 BAML.exe 位于同一目录。" data-en="Extract the full archive to a writable local folder and run it without installing Python or the Unity Editor. Keep _internal and BAML-PC next to BAML.exe.">解压到本地可写目录即可运行，无需安装 Python 或 Unity Editor。请完整解压压缩包，并保持 _internal、BAML-PC 与 BAML.exe 位于同一目录。</p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/Beginner-learning233/BAML/releases/download/v1.5.0/BAML-1.5.0-win-x64-Clean.zip" data-zh="下载 Windows x64 版" data-en="Download Windows x64">下载 Windows x64 版</a>
+          <a class="btn ghost" href="https://github.com/Beginner-learning233/BAML/releases/tag/v1.5.0" data-zh="查看 Release" data-en="View release">查看 Release</a>
+        </div>
+      </div>
+      <div class="file-card">
+        <div class="file-row"><span data-zh="文件" data-en="File">文件</span><code>BAML-1.5.0-win-x64-Clean.zip</code></div>
+        <div class="file-row"><span data-zh="大小" data-en="Size">大小</span><span>63.9 MB</span></div>
+        <div class="file-row"><span data-zh="平台" data-en="Platform">平台</span><span>Windows 10/11 x64</span></div>
+        <div class="file-row"><span data-zh="校验" data-en="Checksum">校验</span><a href="https://github.com/Beginner-learning233/BAML/releases/download/v1.5.0/BAML-1.5.0-win-x64-Clean.zip.sha256">.sha256</a></div>
+        <p class="tiny" data-zh="压缩包不包含游戏文件、Mod、转换缓存、用户配置、截图或日志。" data-en="The archive does not include game files, mods, conversion caches, user settings, screenshots, or logs.">压缩包不包含游戏文件、Mod、转换缓存、用户配置、截图或日志。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="docs" class="section alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker" data-zh="文档" data-en="Documentation">文档</span>
+        <h2 data-zh="详细说明与源码" data-en="Guides and source">详细说明与源码</h2>
+      </div>
+      <div class="link-grid">
+        <a class="link-card" href="https://github.com/Beginner-learning233/BAML/blob/main/README.md">
+          <strong data-zh="中文说明" data-en="Chinese guide">中文说明</strong>
+          <span>README.md</span>
+        </a>
+        <a class="link-card" href="https://github.com/Beginner-learning233/BAML/blob/main/README_EN.md">
+          <strong>English guide</strong>
+          <span>README_EN.md</span>
+        </a>
+        <a class="link-card" href="https://github.com/Beginner-learning233/BAML/blob/main/BAML/README.md">
+          <strong data-zh="完整文档" data-en="Full documentation">完整文档</strong>
+          <span>BAML/README.md</span>
+        </a>
+        <a class="link-card" href="https://github.com/Beginner-learning233/BAML/blob/main/00-%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.txt">
+          <strong data-zh="快速上手" data-en="Quick guide">快速上手</strong>
+          <span>00-使用说明.txt</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap disclaimer">
+      <h2 data-zh="免责声明" data-en="Disclaimer">免责声明</h2>
+      <p data-zh="BAML 是独立的第三方爱好者项目，与《蔚蓝档案》的开发商、发行商及其他权利方没有关联、合作或授权关系，也未获其认可。本仓库不包含游戏本体、游戏资源或受版权保护的 Mod 文件。修改客户端可能违反服务条款，并可能带来账号风险；请自行备份并阅读使用说明。" data-en="BAML is an independent, unofficial fan project and is not affiliated with, endorsed by, sponsored by, or authorized by the developers, publishers, or other rights holders of Blue Archive. This repository does not contain the game, game resources, or copyrighted mod files. Modifying the client may violate the terms of service and may put your account at risk; back up your data and read the instructions.">BAML 是独立的第三方爱好者项目，与《蔚蓝档案》的开发商、发行商及其他权利方没有关联、合作或授权关系，也未获其认可。本仓库不包含游戏本体、游戏资源或受版权保护的 Mod 文件。修改客户端可能违反服务条款，并可能带来账号风险；请自行备份并阅读使用说明。</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>BAML v1.5.0 · GNU General Public License v3.0</span>
+    <span><a href="https://github.com/Beginner-learning233/BAML">GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var lang = 'zh';
+  try {
+    var saved = localStorage.getItem('baml-lang');
+    if (saved === 'en' || saved === 'zh') lang = saved;
+  } catch (e) {}
+  var params = new URLSearchParams(location.search);
+  if (params.get('lang') === 'en' || params.get('lang') === 'zh') lang = params.get('lang');
+
+  var btn = document.getElementById('langBtn');
+  function apply(l) {
+    lang = l;
+    document.documentElement.lang = l === 'en' ? 'en' : 'zh-CN';
+    document.querySelectorAll('[data-zh]').forEach(function (el) {
+      var text = l === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-zh');
+      if (text !== null) el.textContent = text;
+    });
+    btn.textContent = l === 'en' ? '中文' : 'English';
+    try { localStorage.setItem('baml-lang', l); } catch (e) {}
+  }
+  apply(lang);
+  btn.addEventListener('click', function () { apply(lang === 'en' ? 'zh' : 'en'); });
+})();
+</script>
+</body>
+</html>
